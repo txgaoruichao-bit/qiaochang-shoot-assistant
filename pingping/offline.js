@@ -1,8 +1,8 @@
-const CACHE='pingping-cocoa-assistant-v1';
+const CACHE='pingping-cocoa-assistant-v2';
 const files=['./','./solo.webp','./grid.webp','./crew.webp'];
 const allowed=new Set(files.map(x=>new URL(x,self.registration.scope).href));
 self.addEventListener('install', e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(files)).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('activate',e=>e.waitUntil(Promise.all([self.clients.claim(),caches.delete('pingping-cocoa-assistant-v1')])));
 self.addEventListener('fetch',e=>{
  if(e.request.method!=='GET')return;
  const u=new URL(e.request.url);u.search='';u.hash='';
